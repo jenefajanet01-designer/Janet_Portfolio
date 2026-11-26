@@ -8,8 +8,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-white/5 bg-[#080607] py-16 px-4 sm:px-6 lg:px-12">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+    <footer className="relative border-t border-white/5 bg-[#080607] py-[5px] px-4 sm:px-6 lg:px-12">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Left: Branding & Role */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left">
           <div className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
@@ -52,7 +52,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-600 font-mono gap-4 text-center sm:text-left">
+      <div className="max-w-7xl mx-auto mt-4 pt-4 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-600 font-mono gap-4 text-center sm:text-left">
         <div>&copy; {new Date().getFullYear()} Janet T &bull; All Rights Reserved.</div>
         <div className="flex items-center gap-1 text-zinc-500">
           <span>Crafted with Next.js, Canvas & Framer Motion</span>

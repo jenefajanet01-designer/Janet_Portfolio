@@ -2,11 +2,47 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Menu, X, ArrowUpRight, Download } from "lucide-react";
+import { Menu, X, ArrowUpRight, Download, Mail, Phone } from "lucide-react";
+
+function ContactDetails({ id, onClose }: { id: string; onClose: () => void }) {
+  return (
+    <motion.div
+      id={id}
+      role="region"
+      aria-label="Contact details"
+      initial={{ opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="absolute right-0 top-full z-50 mt-3 w-full rounded-2xl border border-white/10 bg-[#0b090a]/95 p-5 shadow-2xl backdrop-blur-xl sm:w-72"
+    >
+      <div className="mb-4 flex items-center justify-between">
+        <h2 className="text-sm font-semibold text-white">Contact Details</h2>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close contact details"
+          className="rounded-full p-1 text-zinc-400 transition-colors hover:text-white"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+      <div className="flex flex-col gap-4 text-sm text-zinc-300">
+        <a href="tel:7708442924" className="flex items-center gap-3 hover:text-rose-300">
+          <Phone className="h-4 w-4 text-rose-400" />
+          <span>7708442924</span>
+        </a>
+        <a href="mailto:jenefajanet01@gmail.com" className="flex items-center gap-3 hover:text-rose-300">
+          <Mail className="h-4 w-4 text-rose-400" />
+          <span>jenefajanet01@gmail.com</span>
+        </a>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -80,13 +116,21 @@ export default function Navbar() {
             <span>Open to Work</span>
           </div>
 
-          <a
-            href="#about"
-            className="px-4 py-2 rounded-full text-xs font-semibold tracking-wide bg-white text-black hover:bg-rose-400 hover:text-white transition-all duration-300 flex items-center gap-1.5 shadow-lg"
-          >
-            <span>Let&apos;s Connect</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setContactOpen(!contactOpen)}
+              aria-expanded={contactOpen}
+              aria-controls="desktop-contact-details"
+              className="px-4 py-2 rounded-full text-xs font-semibold tracking-wide bg-white text-black hover:bg-rose-400 hover:text-white transition-all duration-300 flex items-center gap-1.5 shadow-lg"
+            >
+              <span>Let&apos;s Connect</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+            {contactOpen && (
+              <ContactDetails id="desktop-contact-details" onClose={() => setContactOpen(false)} />
+            )}
+          </div>
         </div>
 
         {/* Mobile menu button */}
@@ -119,7 +163,7 @@ export default function Navbar() {
 
           {/* Resume Download in Mobile Menu */}
           <a
-            href="https://drive.google.com/file/d/16-QjpCvelWEOUQI34IvFfL8lY8nIEblV/view?usp=drivesdk"
+            href="\My_Portfolio\my-resume\public\resume.pdf"
             download="Janet_T_Resume.pdf"
             onClick={() => setMobileMenuOpen(false)}
             className="text-sm uppercase tracking-widest font-mono font-bold text-zinc-200 hover:text-rose-400 py-2 border-b border-white/5 flex items-center justify-between"
@@ -131,14 +175,21 @@ export default function Navbar() {
             </span>
           </a>
 
-          <a
-            href="#about"
-            onClick={() => setMobileMenuOpen(false)}
-            className="mt-2 text-center py-3 rounded-xl bg-rose-500 text-white font-medium text-xs tracking-wider uppercase flex items-center justify-center gap-2"
-          >
-            <span>Connect With Janet</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          <div className="relative mt-2">
+            <button
+              type="button"
+              onClick={() => setContactOpen(!contactOpen)}
+              aria-expanded={contactOpen}
+              aria-controls="mobile-contact-details"
+              className="w-full text-center py-3 rounded-xl bg-rose-500 text-white font-medium text-xs tracking-wider uppercase flex items-center justify-center gap-2"
+            >
+              <span>Connect With Janet</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+            {contactOpen && (
+              <ContactDetails id="mobile-contact-details" onClose={() => setContactOpen(false)} />
+            )}
+          </div>
         </motion.div>
       )}
     </header>

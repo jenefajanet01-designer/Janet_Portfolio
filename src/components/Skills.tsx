@@ -61,9 +61,9 @@ const skillCategories: SkillCategory[] = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative py-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+    <section id="skills" className="relative py-[16px] px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
       {/* Section Header */}
-      <div className="flex flex-col items-start mb-16">
+      <div className="flex flex-col items-start mb-[10px]">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel border border-white/10 text-xs font-mono text-rose-400 mb-4">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Toolkit & Capabilities</span>
@@ -77,7 +77,7 @@ export default function Skills() {
       </div>
 
       {/* Grid of Skill Categories */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
         {skillCategories.map((cat, idx) => {
           const Icon = cat.icon;
           return (
@@ -87,7 +87,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="rounded-2xl glass-card p-6 sm:p-8 flex flex-col justify-between"
+              className="rounded-2xl glass-card p-6 sm:p-8 flex flex-col"
             >
               <div>
                 <div className="flex items-center gap-3 mb-4">

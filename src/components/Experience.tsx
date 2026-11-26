@@ -15,9 +15,9 @@ const experiencePoints = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative py-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+    <section id="experience" className="relative py-[10px] px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
       {/* Section Header */}
-      <div className="flex flex-col items-start mb-16">
+      <div className="flex flex-col items-start mb-[10px]">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel border border-white/10 text-xs font-mono text-rose-400 mb-4">
           <Briefcase className="w-3.5 h-3.5" />
           <span>Work History</span>
@@ -41,7 +41,7 @@ export default function Experience() {
         {/* Glow accent */}
         <div className="absolute top-0 right-0 w-72 h-72 bg-rose-500/5 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between pb-8 border-b border-white/10 gap-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between pb-[10px] border-b border-white/10 gap-4">
           <div>
             <div className="flex items-center gap-2 text-rose-400 font-mono text-xs uppercase tracking-wider mb-1">
               <Building2 className="w-4 h-4" />
@@ -62,8 +62,8 @@ export default function Experience() {
         </div>
 
         {/* Deliverables List */}
-        <div className="mt-8">
-          <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-6">
+        <div className="mt-[10px]">
+          <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-[10px]">
             Key Responsibilities & Contributions
           </h4>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
